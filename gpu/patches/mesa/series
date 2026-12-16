@@ -1,1 +1,2 @@
 u_gralloc-query-GraphicBufferMapper-modifier-in-fall.patch
+tu-kgsl-add-env-gated-KGSL-power-constraint-for-test.patch
