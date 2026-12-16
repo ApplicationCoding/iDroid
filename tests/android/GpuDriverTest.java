@@ -55,6 +55,12 @@ public class GpuDriverTest {
     }
 
     public static void main(String[] args) throws Exception {
+        if (!Gpu.prefersTurnipSoc("SM6450")) throw new AssertionError("SM6450");
+        if (!Gpu.prefersTurnipSoc("sm6475")) throw new AssertionError("sm6475");
+        if (!Gpu.prefersTurnipSoc("SM7435-AB")) throw new AssertionError("SM7435-AB");
+        if (Gpu.prefersTurnipSoc(null)) throw new AssertionError("null");
+        if (Gpu.prefersTurnipSoc("")) throw new AssertionError("empty");
+        if (Gpu.prefersTurnipSoc("SM8650")) throw new AssertionError("SM8650");
         checkAttempts();
         // At 8 GB there is no memory warning. The CPU result alone keeps the notice.
         if (!Gpu.Probe.SERVICES.cpuRendering() || !Gpu.Probe.NO_HOST.cpuRendering()

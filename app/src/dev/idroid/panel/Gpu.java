@@ -87,10 +87,16 @@ final class Gpu {
         }
     }
 
-    private static boolean prefersTurnipSoc() {
-        if (android.os.Build.VERSION.SDK_INT < 31) return false;
-        String soc = android.os.Build.SOC_MODEL;
-        return "SM6475".equalsIgnoreCase(soc);
+    static boolean prefersTurnipSoc() {
+        return android.os.Build.VERSION.SDK_INT >= 31
+                && prefersTurnipSoc(android.os.Build.SOC_MODEL);
+    }
+
+    static boolean prefersTurnipSoc(String soc) {
+        if (soc == null) return false;
+        String normalized = soc.toUpperCase(java.util.Locale.ROOT);
+        return normalized.startsWith("SM6450") || normalized.startsWith("SM6475")
+                || normalized.startsWith("SM7435");
     }
 
     enum TurnipMode {
