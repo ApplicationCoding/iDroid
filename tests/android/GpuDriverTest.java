@@ -54,8 +54,22 @@ public class GpuDriverTest {
                 Gpu.Driver.SYSTEM, true, true, Gpu.Probe.YES);
     }
 
+    private static void checkTurnipSocPreference() {
+        for (String soc : Arrays.asList("SM6475", "SM6450", "SM7435")) {
+            if (!Gpu.prefersTurnipSoc(31, soc)) throw new AssertionError("Turnip SoC " + soc);
+            if (!Gpu.prefersTurnipSoc(31, soc.toLowerCase()))
+                throw new AssertionError("case-insensitive Turnip SoC " + soc);
+            if (!Gpu.prefersTurnipSoc(31, "sM" + soc.substring(2)))
+                throw new AssertionError("mixed-case Turnip SoC " + soc);
+            if (Gpu.prefersTurnipSoc(30, soc)) throw new AssertionError("API 30 " + soc);
+        }
+        if (Gpu.prefersTurnipSoc(31, "SM6375")) throw new AssertionError("unsupported SoC");
+        if (Gpu.prefersTurnipSoc(31, null)) throw new AssertionError("null SoC");
+    }
+
     public static void main(String[] args) throws Exception {
         checkAttempts();
+        checkTurnipSocPreference();
         // At 8 GB there is no memory warning. The CPU result alone keeps the notice.
         if (!Gpu.Probe.SERVICES.cpuRendering() || !Gpu.Probe.NO_HOST.cpuRendering()
                 || !Gpu.Probe.REFUSED.cpuRendering() || Gpu.Probe.YES.cpuRendering()

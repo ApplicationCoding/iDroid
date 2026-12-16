@@ -91,8 +91,13 @@ final class Gpu {
 
     private static boolean prefersTurnipSoc() {
         if (android.os.Build.VERSION.SDK_INT < 31) return false;
-        String soc = android.os.Build.SOC_MODEL;
-        return "SM6475".equalsIgnoreCase(soc);
+        return prefersTurnipSoc(android.os.Build.VERSION.SDK_INT, android.os.Build.SOC_MODEL);
+    }
+
+    static boolean prefersTurnipSoc(int apiLevel, String soc) {
+        if (apiLevel < 31) return false;
+        return "SM6475".equalsIgnoreCase(soc) || "SM6450".equalsIgnoreCase(soc)
+                || "SM7435".equalsIgnoreCase(soc);
     }
 
     enum TurnipMode {
